@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mind Gambit IPEST Chess Masters</title>
+<style>
+  body {
+    margin: 0;
+    font-family: "Georgia", serif;
+    background: radial-gradient(circle at center, #111, #000);
+    color: #d4af37;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+  }
+
+  .container {
+    background: rgba(15, 15, 15, 0.9);
+    border: 1px solid rgba(212,175,55,0.2);
+    border-radius: 16px;
+    padding: 40px;
+    width: 400px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.6);
+    text-align: center;
+  }
+
+  h1 {
+    font-size: 1.8em;
+    margin-bottom: 0;
+  }
+
+  h2 {
+    margin-top: 0;
+    color: #c9a24a;
+  }
+
+  form {
+    margin-top: 20px;
+    text-align: left;
+  }
+
+  label {
+    display: block;
+    margin-top: 10px;
+    font-size: 0.9em;
+  }
+
+  input, textarea {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid rgba(212,175,55,0.2);
+    background: rgba(255,255,255,0.05);
+    color: #d4af37;
+    font-size: 1em;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: rgba(212,175,55,0.4);
+  }
+
+  textarea {
+    resize: none;
+    height: 60px;
+  }
+
+  .checkbox {
+    margin-top: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .checkbox label {
+    margin: 0;
+    font-size: 0.85em;
+  }
+
+  button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: transparent;
+    border: 1px solid #d4af37;
+    color: #d4af37;
+    border-radius: 10px;
+    font-size: 1em;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  button:hover {
+    background: #d4af37;
+    color: #000;
+  }
+
+  .message {
+    margin-top: 15px;
+    font-size: 0.9em;
+    text-align: center;
+  }
+
+  .success {
+    color: #90ee90;
+  }
+
+  .error {
+    color: #ff6961;
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <h1>♛ MIND GAMBIT IPEST</h1>
+    <h2>CHESS MASTERS</h2>
+    <form id="chessForm">
+      <label>Nom</label>
+      <input type="text" name="lastName" placeholder="Nom" required>
+
+      <label>Prénom</label>
+      <input type="text" name="firstName" placeholder="Prénom" required>
+
+      <label>Field of study</label>
+      <input type="text" name="field" placeholder="Field of study">
+
+      <label>Phone</label>
+      <input type="text" name="phone" placeholder="+216 ...">
+
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Email">
+
+      <label>Approx. ELO</label>
+      <input type="text" name="elo" placeholder="ELO rating">
+
+      <label>Notes</label>
+      <textarea name="notes" placeholder="Any notes..."></textarea>
+
+      <div class="checkbox">
+        <input type="checkbox" id="agree" required>
+        <label for="agree">I accept the rules and agree to the terms of the tournament.</label>
+      </div>
+
+      <button type="submit">REGISTER</button>
+      <div id="message" class="message"></div>
+    </form>
+  </div>
+
+<script>
+  const form = document.getElementById("chessForm");
+  const msg = document.getElementById("message");
+
+  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5a5U_xXPe7nvbnMGH8_iTkTKjZcmiEAeqq_WsBPvrf4N1WITt-0hjdrZyntRyMZ63fw/exec";
+  const API_KEY = "mySuperSecret123";
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    msg.textContent = "Submitting...";
+    msg.className = "message";
+
+    const formData = new FormData(form);
+    formData.append("api", API_KEY);
+
+    try {
+      const response = await fetch(SCRIPT_URL, {
+        method: "POST",
+        body: formData
+      });
+
+      if (response.ok) {
+        msg.textContent = "✅ Registration successful!";
+        msg.classList.add("success");
+        form.reset();
+      } else {
+        msg.textContent = "❌ Submission failed. Please try again.";
+        msg.classList.add("error");
+      }
+    } catch (error) {
+      console.error(error);
+      msg.textContent = "⚠️ Connection error. Check your internet or script URL.";
+      msg.classList.add("error");
+    }
+  });
+</script>
+</body>
+</html>
