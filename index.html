@@ -148,40 +148,27 @@
   </div>
 
 <script>
-  const form = document.getElementById("chessForm");
-  const msg = document.getElementById("message");
-
-  const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz5a5U_xXPe7nvbnMGH8_iTkTKjZcmiEAeqq_WsBPvrf4N1WITt-0hjdrZyntRyMZ63fw/exec";
+  const form = document.querySelector("form");
+  const SCRIPT_URL = "https://script.googleusercontent.com/macros/echo?user_content_key=AehSKLhFXHQtIdzfyuWUTMpAfddF3IPtOOjFSeX7RWJRu8UcP700QXicqD9UzlxN1Jj_HCpUak74Y1LR_lP0CJdwnJpAG2BaIvf0-1C2RbqUkkmb0PdrF_PzZdNS5mJI4gieDncYGCv1e175xd7ctkoFDqAygL9cx65PQH7Sb2EK-FM66f6Fya6kpYUwbUBKkwVcIJk1nWLAVWdOHEzsdJmXlfpTRzW2pbQES-elWzl-an6SccJsnRiXYeerTAOHTibVO1H9dZu7kUvcqGgu9JBwTRORJmWLnmzmCR0FyMjW&lib=MwjgzxYKsP0lwRwoLrEe7AitNTA4G75Fs";
   const API_KEY = "mySuperSecret123";
 
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    msg.textContent = "Submitting...";
-    msg.className = "message";
-
     const formData = new FormData(form);
     formData.append("api", API_KEY);
 
     try {
-      const response = await fetch(SCRIPT_URL, {
-        method: "POST",
-        body: formData
-      });
-
-      if (response.ok) {
-        msg.textContent = "✅ Registration successful!";
-        msg.classList.add("success");
-        form.reset();
-      } else {
-        msg.textContent = "❌ Submission failed. Please try again.";
-        msg.classList.add("error");
-      }
+      const response = await fetch(SCRIPT_URL, { method: "POST", body: formData });
+      const result = await response.text();
+      alert(result);
+      form.reset();
     } catch (error) {
+      alert("Connection error. Check your internet and script URL.");
       console.error(error);
-      msg.textContent = "⚠️ Connection error. Check your internet or script URL.";
-      msg.classList.add("error");
     }
   });
 </script>
+
 </body>
 </html>
+
